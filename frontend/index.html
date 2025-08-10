@@ -1,0 +1,22 @@
+<!doctype html>
+<html>
+<head><meta charset='utf-8'><title>Pair Programming Starter</title></head>
+<body>
+<h1>Pair Programming Starter</h1>
+<p>This static page contains a very small example of editor sync using WebSocket signaling.</p>
+<textarea id="editor" style="width:80%;height:200px"></textarea>
+<script>
+  const ws = new WebSocket('ws://localhost:4000')
+  const ta = document.getElementById('editor')
+  let selfChange = false
+  ws.onmessage = (e) => {
+    selfChange = true
+    ta.value = e.data
+    selfChange = false
+  }
+  ta.addEventListener('input', ()=> {
+    if(!selfChange) ws.send(ta.value)
+  })
+</script>
+</body>
+</html>
